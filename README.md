@@ -1,0 +1,1 @@
+# six-vectors-icosahedron
