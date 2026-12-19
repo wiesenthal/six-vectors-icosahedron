@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{115B65}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Six vectors and the regular icosahedron}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}\textsc{Convex geometry}}\rhead{\small Six vectors and the regular icosahedron}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+{\huge\bfseries Six vectors and the regular icosahedron\par}
+{\color{ink}AI-generated research note on ChrP's \href{https://mathoverflow.net/q/507503}{MathOverflow question 507503}}\par
+\textbf{Theorem.} For $n\ge 3$ vectors $x_i\in\R^3$ with $\sum_i\|x_i\|^2=3$,
+\[
+ V(X):=\sum_{i<j<k}|\det(x_i,x_j,x_k)|
+ \ \le\ \sqrt{n/3}\,\cot\!\left(\frac{\pi}{2(n-1)}\right),
+ \qquad X=[x_1\ \cdots\ x_n].
+\]
+For $n=6$ the maximum is $\sqrt{10+4\sqrt5}$. Equality holds precisely when the twelve points $\pm x_i$ form a regular icosahedron of circumradius $1/\sqrt2$. For $n>6$ the bound is strict.
+
+\sect{1. A planar area bound}
+Suppose $y_1,\ldots,y_m\in\R^2$, $m\ge2$, satisfy $\sum_j y_jy_j^{\mathsf T}=I_2$. Then
+\[
+ \sum_{j<k}|\det(y_j,y_k)|\le \cot(\pi/(2m)). \tag{1}
+\]
+Equality holds exactly when the vectors have length $\sqrt{2/m}$ and their unoriented lines be equally spaced. This is the planar cube projection inequality of Chakerian and Filliman. We give the argument to keep track of equality.
+
+Change signs and order the vectors so that their angles increase weakly in $[0,\pi)$, allowing zero vectors anywhere. All ordered determinants with $j<k$ are now nonnegative. Write $y_j=(a_j,b_j)$ and $z=a+ib$. Let $S_{jk}=\operatorname{sgn}(k-j)$. Then
+\[
+ \sum_{j<k}|\det(y_j,y_k)|=a^{\mathsf T}Sb
+ =\tfrac12 z^*(-iS)z,\qquad \|z\|^2=2.
+\]
+For each root $q$ of $q^m=-1$, the vector $w=(1,q,\ldots,q^{m-1})^{\mathsf T}$ satisfies
+\[
+ (Sw)_j=\sum_{k>j}q^{k-1}-\sum_{k<j}q^{k-1}
+ =\frac{1+q}{1-q}\,q^{j-1}.
+\]
+These $m$ vectors form a basis by the Vandermonde determinant. Writing $q=e^{i\theta}$ with $0<\theta<2\pi$, the corresponding eigenvalue of the Hermitian matrix $-iS$ is $\cot(\theta/2)$. Its largest eigenvalue is simple and occurs at $\theta=\pi/m$. The Rayleigh quotient proves (1), with equality exactly when $z$ is a scalar multiple of the corresponding $w$. This gives the stated lengths and angles in both directions.
+
+\sect{2. Normalize the three rows}
+If $X$ has rank less than three, $V(X)=0$. Otherwise let $A=XX^{\mathsf T}$ and $U=A^{-1/2}X$. Then $UU^{\mathsf T}=I_3$ and
+\[
+ V(X)=\sqrt{\det A}\,V(U)\le V(U).
+\]
+Indeed, the three positive eigenvalues of $A$ sum to $3$, so their product is at most $1$, with equality only for $A=I_3$.
+\newpage
+\sect{3. Count each volume three times}
+Write $u_i$ for the columns of $U$. For $u_i\ne0$, project the other $n-1$ columns orthogonally onto $u_i^\perp$. In orthonormal plane coordinates the projections are $y_j=P u_j$, where $P$ has orthonormal rows spanning that plane. Since $P u_i=0$,
+\[
+ \sum_{j\ne i}y_jy_j^{\mathsf T}=PUU^{\mathsf T}P^{\mathsf T}=I_2.
+\]
+The volume with first edge $u_i$ is its length times the projected area. By (1),
+\[
+ \sum_{\substack{j<k\\j,k\ne i}}|\det(u_i,u_j,u_k)|
+ \le \|u_i\|\cot\!\left(\frac{\pi}{2(n-1)}\right).
+\]
+This also holds for $u_i=0$. Summing counts each triple three times. Cauchy--Schwarz gives $\sum_i\|u_i\|\le\sqrt{3n}$, proving the bound. For six columns its square is
+$2\cot^2(\pi/10)=10+4\sqrt5$.
+
+\sect{4. Why the icosahedron is forced}
+Equality requires $X=U$, all lengths equal to $\sqrt{3/n}$, and equality in every planar bound. Put $v_i=\sqrt{n/3}\,x_i$. These are unit vectors, and the projected lengths give
+\[
+ \frac3n\bigl(1-\langle v_i,v_j\rangle^2\bigr)=\frac2{n-1},
+ \qquad \langle v_i,v_j\rangle^2=\frac{n-3}{3(n-1)}=:c\quad(i\ne j).
+\]
+In particular $n\le6$. Indeed the matrices $v_iv_i^{\mathsf T}$ have Gram matrix $(1-c)I_n+c\mathbf1\mathbf1^{\mathsf T}$ for the Frobenius inner product. It is positive definite, so they are independent in the six-dimensional space of symmetric $3\times3$ matrices.
+
+Now $n=6$ and $c=1/5$. Place $v_1$ at the north pole and choose signs so the other five vectors have positive height. They have the form
+\[
+ v_j=(2w_j/\sqrt5,1/\sqrt5),\qquad w_j\in\R^2,\quad\|w_j\|=1.
+\]
+For distinct $j,k>1$, $\langle w_j,w_k\rangle=(-1\pm\sqrt5)/4$, the cosines of $72^\circ$ and $144^\circ$. Fixing one $w_j$ leaves exactly four possible positions for the others, so they form a regular pentagon. The two poles, this pentagon and its antipodal pentagon are the standard unit regular icosahedron.
+
+Conversely, take precisely these six representatives and set $x_i=v_i/\sqrt2$. The same cosine calculation gives $|\langle v_i,v_j\rangle|=1/\sqrt5$ for all distinct pairs. Thus $A=XX^{\mathsf T}$ satisfies $\operatorname{tr} A=3$ and $\operatorname{tr}(A^2)=(6+30/5)/4=3$, so $\operatorname{tr}((A-I_3)^2)=0$ and $A=I_3$. The pentagon argument applies with any pole. Its five projected lines are spaced by $36^\circ$ modulo $180^\circ$, each projected $x_j$ having length $\sqrt{2/5}$. Every inequality is therefore an equality. \hfill$\square$
+
+{\footnotesize\textbf{Sources.} ChrP, \href{https://mathoverflow.net/q/507503}{MathOverflow 507503} and \href{https://math.stackexchange.com/q/5116113}{Math Stack Exchange 5116113}. For the planar result see C. Pandis, \href{https://arxiv.org/abs/2601.18436}{\emph{On Extremal Volume Projections of the Simplex and the Cube}}, Theorem 1.7 and reference [5].}
+\end{document}
